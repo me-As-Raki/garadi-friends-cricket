@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── THEME VARIABLES ─── */
+:root, [data-theme="dark"] {
+  --bg:        #07070a;
+  --bg2:       #0d0d12;
+  --bg3:       #12121a;
+  --card:      rgba(255,255,255,0.04);
+  --card-b:    rgba(255,255,255,0.08);
+  --text:      #f0f0f0;
+  --text2:     rgba(240,240,240,0.55);
+  --text3:     rgba(240,240,240,0.28);
+  --gold:      #e4b020;
+  --gold2:     #c9940f;
+  --gold-glow: rgba(228,176,32,0.22);
+  --border:    rgba(255,255,255,0.07);
+  --nav-bg:    rgba(7,7,10,0.92);
+  --section-bg:#0d0d12;
+  --dot-color: rgba(255,255,255,0.055);
+  --shadow:    rgba(0,0,0,0.55);
+}
+
+[data-theme="light"] {
+  --bg:        #f4f4f0;
+  --bg2:       #eaeae4;
+  --bg3:       #ffffff;
+  --card:      rgba(0,0,0,0.04);
+  --card-b:    rgba(0,0,0,0.1);
+  --text:      #111111;
+  --text2:     rgba(17,17,17,0.6);
+  --text3:     rgba(17,17,17,0.35);
+  --gold:      #b8890a;
+  --gold2:     #a07208;
+  --gold-glow: rgba(184,137,10,0.2);
+  --border:    rgba(0,0,0,0.09);
+  --nav-bg:    rgba(244,244,240,0.94);
+  --section-bg:#eaeae4;
+  --dot-color: rgba(0,0,0,0.06);
+  --shadow:    rgba(0,0,0,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 400;
+  transition: background 0.35s ease, color 0.35s ease;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* role badges */
+.badge-batsman  { background:rgba(59,130,246,0.12);color:#60a5fa;border:1px solid rgba(59,130,246,0.25); }
+.badge-bowler   { background:rgba(239,68,68,0.12);color:#f87171;border:1px solid rgba(239,68,68,0.25); }
+.badge-allrounder{ background:rgba(34,197,94,0.12);color:#4ade80;border:1px solid rgba(34,197,94,0.25); }
+.badge-keeper   { background:rgba(168,85,247,0.12);color:#c084fc;border:1px solid rgba(168,85,247,0.25); }
+
+[data-theme="light"] .badge-batsman  { background:rgba(59,130,246,0.1);color:#1d4ed8;border-color:rgba(59,130,246,0.2); }
+[data-theme="light"] .badge-bowler   { background:rgba(239,68,68,0.1);color:#b91c1c;border-color:rgba(239,68,68,0.2); }
+[data-theme="light"] .badge-allrounder{ background:rgba(34,197,94,0.1);color:#166534;border-color:rgba(34,197,94,0.2); }
+[data-theme="light"] .badge-keeper   { background:rgba(168,85,247,0.1);color:#7e22ce;border-color:rgba(168,85,247,0.2); }
+
+@keyframes fadeUp   { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes blink    { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.5)} }
+@keyframes ringPulse{ 0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(1)} 50%{opacity:.9;transform:translate(-50%,-50%) scale(1.05)} }
+@keyframes videoGlow{ 0%,100%{box-shadow:0 0 50px var(--gold-glow),0 0 100px rgba(228,176,32,0.05)} 50%{box-shadow:0 0 80px var(--gold-glow),0 0 150px rgba(228,176,32,0.1)} }
+@keyframes countUp  { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+@keyframes slideIn  { from{opacity:0;transform:translateX(-12px)} to{opacity:1;transform:translateX(0)} }
